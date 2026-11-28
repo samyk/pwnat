@@ -452,6 +452,9 @@ int handle_message(uint16_t id, uint8_t msg_type, char *data, int data_len,
             if(id != 0)
                 break;
 
+            if(data_len < (int)sizeof(uint16_t))
+                break;
+
             req_id = ntohs(*((uint16_t*)data));
             data += sizeof(uint16_t);
             data_len -= sizeof(uint16_t);
@@ -461,6 +464,9 @@ int handle_message(uint16_t id, uint8_t msg_type, char *data, int data_len,
                 if(data[i] == ' ')
                     break;
             if(i == data_len)
+                break;
+
+            if(data_len - i - 1 > (int)sizeof(port) - 1)
                 break;
 
             /* null terminate the host and get the port number to the string */
